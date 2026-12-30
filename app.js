@@ -129,7 +129,7 @@ function start() {
   if (swFailed) return;
   const had = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.addEventListener('controllerchange', () => { if (had) toast('Update saved. Close and reopen to get it.'); showStatus(); });
-  navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(showStatus)
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(() => navigator.serviceWorker.ready).then(showStatus)
     .catch(async () => { if (!await savedOffline()) swFailed = true; showStatus(); });
   let n = 0; const t = setInterval(async () => { if (++n > 60 || await savedOffline()) clearInterval(t); showStatus(); }, 1000);
   try { navigator.storage?.persist?.().catch(() => { }); } catch { }

@@ -1,4 +1,6 @@
-importScripts('files.js');
+// The ?2 makes phones on the first release fetch the new list instead of a cached one.
+// Later updates only need VERSION raised in files.js.
+importScripts('files.js?2');
 // Save every file up front. If any one fails, the install fails and is retried next visit.
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE)
