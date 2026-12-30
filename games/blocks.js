@@ -33,7 +33,7 @@
         const t = e.target.closest('[data-t]'); if (!t || drag || wait || s.over) return;
         const i = +t.dataset.t, cw = cells[1].getBoundingClientRect().left - cells[0].getBoundingClientRect().left;
         const el = piece(s.tray[i], cw - 2); el.classList.add('fly'); document.getElementById('app').append(el);
-        t.firstChild.style.visibility = 'hidden';
+        t.firstChild.style.visibility = 'hidden'; Sound.play('pick');
         drag = { i, el, cw, q: SHAPES[s.tray[i].q], id: e.pointerId }; try { tray.setPointerCapture(e.pointerId); } catch { } move(e);
       });
       function move(e) {
@@ -51,13 +51,13 @@
         q.c.forEach(([a, b]) => s.b[(y + b) * 8 + x + a] = s.tray[i].k); s.tray[i] = null; s.score += q.c.length;
         const kill = new Set(); let lines = 0; const eight = [0, 1, 2, 3, 4, 5, 6, 7];
         for (const n of eight) for (const l of [eight.map(k => n * 8 + k), eight.map(k => k * 8 + n)]) if (l.every(c => s.b[c])) { lines++; l.forEach(c => kill.add(c)); }
-        s.combo = lines ? s.combo + 1 : 0; const gain = lines * lines * 10 * Math.max(1, s.combo); s.score += gain;
+        s.combo = lines ? s.combo + 1 : 0; const gain = lines * lines * 10 * Math.max(1, s.combo); s.score += gain; Sound.play('place'); if (lines) Sound.play('clear', lines + s.combo - 1, .05);
         draw();
         kill.forEach(c => { s.b[c] = 0; cells[c].classList.add('clear'); });
         if (s.tray.every(p => !p)) refill();
         s.over = +!s.tray.some(p => p && any(SHAPES[p.q])); api.save(s);
         if (lines) toast('+' + gain + (s.combo > 1 ? ` (${s.combo} in a row)` : ''));
-        wait = setTimeout(() => { wait = null; draw(); if (s.over) over(); }, lines ? 290 : 0);
+        wait = setTimeout(() => { wait = null; draw(); if (s.over) { Sound.play('lose'); over(); } }, lines ? 290 : 0);
       }
       const over = () => dialog({ title: 'No piece fits', text: 'You scored ' + s.score + '.', buttons: [{ label: 'New game', go: 1, run: fresh }] });
       s = api.load(); if (s) { draw(); if (s.over) over(); } else fresh();

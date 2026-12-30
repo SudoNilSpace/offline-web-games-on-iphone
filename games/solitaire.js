@@ -67,9 +67,9 @@
         return null;
       }
       const cut = o => o.k === 'w' ? s.waste.pop() : o.k === 'f' ? s.found[o.i].pop() : s.tab[o.i].up.splice(o.j);
-      const toF = (o, i) => step(() => { cut(o); s.found[i].push(o.run[0]); }), toT = (o, i) => step(() => { cut(o); s.tab[i].up.push(...o.run); });
+      const toF = (o, i) => (Sound.play('good'), step)(() => { cut(o); s.found[i].push(o.run[0]); }), toT = (o, i) => (Sound.play('card'), step)(() => { cut(o); s.tab[i].up.push(...o.run); });
       function deal() {
-        if (!s.stock.length && !s.waste.length) return;
+        if (!s.stock.length && !s.waste.length) return; Sound.play('card');
         step(() => { if (s.stock.length) for (let i = 0; i < s.draw && s.stock.length; i++) s.waste.push(s.stock.pop()); else { s.stock = s.waste.reverse(); s.waste = []; } });
       }
       function tap(c, o) {
@@ -78,11 +78,11 @@
         // Joining cards beats using up an empty column; moving a King between empty columns does nothing.
         const t = [0, 1, 2, 3, 4, 5, 6].filter(i => !(o.k === 't' && o.i === i) && okT(c, i) && !(r(c) === 12 && o.k === 't' && !o.j && !s.tab[o.i].down.length));
         if (t.length) return toT(o, t[0]);
-        o.run.forEach(x => { const e = els[x]; e.classList.remove('shake'); void e.offsetWidth; e.classList.add('shake'); });
+        Sound.play('bad'); o.run.forEach(x => { const e = els[x]; e.classList.remove('shake'); void e.offsetWidth; e.classList.add('shake'); });
       }
       function won() {
         if (s.won || s.found.some(f => f.length < 13)) return;
-        s.won = 1; api.setPref('wins', api.pref('wins', 0) + 1); draw(); store();
+        s.won = 1; api.setPref('wins', api.pref('wins', 0) + 1); draw(); store(); Sound.play('win', 0, .15);
         dialog({ title: 'You won!', text: 'It took ' + s.moves + ' moves.', buttons: [{ label: 'New game', go: 1, run: () => fresh(s.draw) }] });
       }
       function finish() {

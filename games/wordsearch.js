@@ -53,7 +53,7 @@
       function snap(i, e) { const r = g.getBoundingClientRect(), cw = r.width / N, dx = (e.clientX - r.left) / cw - (i % N + .5), dy = (e.clientY - r.top) / cw - ((i / N | 0) + .5), k = Math.round(Math.atan2(dy, dx) / (Math.PI / 4)), ux = Math.round(Math.cos(k * Math.PI / 4)), uy = Math.round(Math.sin(k * Math.PI / 4)); let n = Math.round(Math.max(Math.abs(dx), Math.abs(dy))), x = i % N, y = i / N | 0; while (n-- > 0 && x + ux >= 0 && x + ux < N && y + uy >= 0 && y + uy < N) { x += ux; y += uy; } return y * N + x; }
       function mark(i, j) {
         const c = line(i, j); if (!c) return false; const t = c.map(k => s.g[k]).join(''), r = [...t].reverse().join(''), w = s.words.find(w => (w === t || w === r) && !s.found.some(f => f.w === w)); if (!w) return false;
-        s.found.push({ w, a: i, b: j }); s.hint = null; save(); draw();
+        s.found.push({ w, a: i, b: j }); Sound.play(s.found.length === s.words.length ? 'win' : 'great'); s.hint = null; save(); draw();
         if (s.found.length === s.words.length) dialog({ title: 'All found!', text: 'Finished in ' + clock(s.t) + '.', buttons: [{ label: 'New puzzle', go: 1, run: () => choose() }, { label: 'Look at it' }] });
         return true;
       }

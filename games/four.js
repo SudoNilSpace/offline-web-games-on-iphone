@@ -11,7 +11,7 @@
   };
   const init = () => ({ b: Array(42).fill(0), t: 0 }); window.Four = { ...G, init };
   duelGame({
-    id: 'four', name: 'Four in a Row', color: '#1260c4', sides: ['Yellow', 'Red'], colors: ['#ffd21f', '#ef3f36'], blurb: 'Quick to learn', init, play: G.play, pick: (s, lv) => think(G, s, LEVELS[lv]),
+    id: 'four', name: 'Four in a Row', color: '#1260c4', sides: ['Yellow', 'Red'], colors: ['#ffd21f', '#ef3f36'], blurb: 'Quick to learn', sound: n => Sound.play('place', 0, .13 + (n.last / 7 | 0) * .045), init, play: G.play, pick: (s, lv) => think(G, s, LEVELS[lv]),
     icon: '<svg viewBox="0 0 120 78"><rect x="18" y="3" width="84" height="72" rx="10" fill="#fff"/><g fill="#23262d"><circle cx="35" cy="20" r="8.500"/><circle cx="60" cy="20" r="8.500"/><circle cx="85" cy="20" r="8.500" fill="#e8b800"/><circle cx="35" cy="39" r="8.500"/><circle cx="60" cy="39" r="8.500" fill="#e8b800"/><circle cx="85" cy="39" r="8.500" fill="#e0342b"/><circle cx="35" cy="58" r="8.500" fill="#e8b800"/><circle cx="60" cy="58" r="8.500" fill="#e0342b"/><circle cx="85" cy="58" r="8.500" fill="#e0342b"/></g></svg>',
     help: ['Tap a column to drop your disc. Get four in a row across, down or diagonally to win.'],
     result: s => line(s) ? { win: 1 - s.t, text: 'Four in a row' } : s.b.every(Boolean) ? { win: -1, text: 'The board is full' } : null,

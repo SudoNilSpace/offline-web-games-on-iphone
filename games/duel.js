@@ -81,8 +81,8 @@ function duelGame(G) {
         const s = now(), n = G.play(s, move); m.h.push(n);
         m.res = G.result(n, m.h, name);
         if (m.res && m.res.win >= 0) { const w = tally(); w[m.mode === 'two' ? m.res.win : m.res.win === m.me ? 0 : 1]++; api.setPref('wins.' + m.mode, w); }
-        store(); draw(true);
-        if (m.res) { timer = setTimeout(ended, 700); } else next();
+        store(); draw(true); G.sound ? G.sound(n, s) : Sound.play('place');
+        if (m.res) { timer = setTimeout(() => { Sound.play(m.res.win < 0 ? 'even' : human(m.res.win) ? 'win' : 'lose'); ended(); }, 700); } else next();
       }
       function next() {
         stop(); const s = now(); if (m.res || human(s.t)) return;

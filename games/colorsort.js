@@ -42,10 +42,10 @@
       }
       function tap(i) {
         if (lock) return;
-        if (sel < 0) { if (s.T[i].length) { sel = i; draw(); } return; }
+        if (sel < 0) { if (s.T[i].length) { sel = i; Sound.play('pick'); draw(); } return; }
         if (sel === i) { sel = -1; return draw(); }
         if (!can(s.T[sel], s.T[i])) { sel = s.T[i].length ? i : -1; return draw(); }
-        const before = s.T[i].length; s.undo.push(s.T); s.T = pour(s.T, sel, i); s.n++; sel = -1; save(); draw(i, s.T[i].length - before);
+        const before = s.T[i].length; s.undo.push(s.T); s.T = pour(s.T, sel, i); s.n++; sel = -1; save(); Sound.play('pour'); if (top(s.T[i]) === CAP) Sound.play(solved(s.T) ? 'win' : 'great', 0, .25); draw(i, s.T[i].length - before);
         if (solved(s.T)) { lock = true; timer = setTimeout(done, 600); }
       }
       function done() { const n = s.lv; dialog({ title: 'Level ' + n + ' done!', text: s.n + ' pours.', buttons: [{ label: 'Level ' + (n + 1), go: 1, run: () => level(n + 1) }] }); }

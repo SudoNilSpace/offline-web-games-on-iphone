@@ -50,13 +50,13 @@
         if (sel < 0) return toast('Tap a square first');
         if (!open(sel)) return;
         snap();
-        if (k === 0) { s.v[sel] = 0; s.n[sel] = 0; }
-        else if (notes) { s.v[sel] = 0; s.n[sel] ^= 1 << k; }
+        if (k === 0) { Sound.play('card'); s.v[sel] = 0; s.n[sel] = 0; }
+        else if (notes) { Sound.play('pick'); s.v[sel] = 0; s.n[sel] ^= 1 << k; }
         else if (s.v[sel] === k) s.v[sel] = 0;
         else fill(sel, k);
         draw(); store(); check();
       }
-      function fill(i, k) { s.v[i] = k; s.n[i] = 0; if (k !== s.sol[i]) s.slip++; else PEERS[i].forEach(j => s.n[j] &= ~(1 << k)); }
+      function fill(i, k) { Sound.play(k === s.sol[i] ? 'good' : 'bad'); s.v[i] = k; s.n[i] = 0; if (k !== s.sol[i]) s.slip++; else PEERS[i].forEach(j => s.n[j] &= ~(1 << k)); }
       function hint() {
         if (s.done) return;
         const o = open(sel) ? sel : shuffle([...Array(81).keys()].filter(open))[0];
@@ -64,7 +64,7 @@
       }
       function check() {
         if (!s.v.every((v, i) => v === s.sol[i])) return;
-        s.done = 1; store();
+        s.done = 1; store(); Sound.play('win', 0, .2);
         dialog({ title: 'Solved!', text: `${clock(s.t)} on ${s.lv}, with ${s.slip} mistake${s.slip === 1 ? '' : 's'}.`, buttons: [{ label: 'New puzzle', go: 1, run: () => choose() }, { label: 'Look at it' }] });
       }
       function draw() {

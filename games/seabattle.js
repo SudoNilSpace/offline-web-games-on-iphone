@@ -66,8 +66,8 @@
         });
         g.addEventListener('pointerup', e => {
           if (!drag || e.pointerId !== drag.id) return; const d = drag; drag = null; sel = d.i;
-          if (d.moved) { if (clear(f, d.p, d.i)) f[d.i] = d.p; else toast('Ships can\'t overlap'); }
-          else if (d.was) { const p = f[d.i], q = { ...p, v: p.v ? 0 : 1 }; q.x = Math.min(q.x, N - (q.v ? 1 : q.l)); q.y = Math.min(q.y, N - (q.v ? q.l : 1)); if (clear(f, q, d.i)) f[d.i] = q; else toast('No room to turn there'); }
+          if (d.moved) { if (clear(f, d.p, d.i)) { f[d.i] = d.p; Sound.play('place'); } else toast('Ships can\'t overlap'); }
+          else if (d.was) { const p = f[d.i], q = { ...p, v: p.v ? 0 : 1 }; q.x = Math.min(q.x, N - (q.v ? 1 : q.l)); q.y = Math.min(q.y, N - (q.v ? q.l : 1)); if (clear(f, q, d.i)) { f[d.i] = q; Sound.play('pick'); } else toast('No room to turn there'); }
           save(); place();
         });
         g.addEventListener('pointercancel', () => { drag = null; place(); });
@@ -87,9 +87,10 @@
             h('button', { class: 'btn', onclick: () => over ? setup() : dialog({ title: 'Leave this game?', buttons: [{ label: 'New game', go: 1, run: setup }, { label: 'Keep playing' }] }) }, 'New game'))));
         if (!over && !mine && !two()) phone();
       }
+      const noise = r => { Sound.play(r === 'miss' ? 'splash' : 'boom'); if (r === 'sunk') Sound.play('great', 0, .25); };
       function shoot(c) {
         const me = s.t; if (s.phase !== 'turn' || s.shots[me][c]) return;
-        const r = fire(s.fleet[1 - me], s.shots[me], c), hot = (two() && s.fired) || []; s.fired = [...hot, c]; s.msg = two() ? { miss: 'Miss!', hit: 'Hit! Shoot again', sunk: 'You sank a ship! Shoot again', win: '' }[r] : r === 'miss' ? 'You missed' : say(r, 0);
+        const r = fire(s.fleet[1 - me], s.shots[me], c), hot = (two() && s.fired) || []; noise(r); s.fired = [...hot, c]; s.msg = two() ? { miss: 'Miss!', hit: 'Hit! Shoot again', sunk: 'You sank a ship! Shoot again', win: '' }[r] : r === 'miss' ? 'You missed' : say(r, 0);
         if (r === 'win') return won(me);
         if (r === 'miss') { if (two()) s.phase = 'missed'; else { s.t = 1; s.last = []; s.fired = []; } }
         save(); turn();
@@ -97,11 +98,11 @@
       function swap() { s.last = s.fired || []; s.fired = []; s.t = 1 - s.t; s.phase = 'turn'; s.msg = ''; save(); pass(); }
       function phone() {
         stop(); const g = s; timer = setTimeout(() => {
-          if (s !== g) return; const c = aim(s.shots[1], leftOf(s.fleet[0], s.shots[1]), s.lv), r = fire(s.fleet[0], s.shots[1], c); s.last.push(c); s.msg = say(r, 1);
+          if (s !== g) return; const c = aim(s.shots[1], leftOf(s.fleet[0], s.shots[1]), s.lv), r = fire(s.fleet[0], s.shots[1], c); s.last.push(c); noise(r); s.msg = say(r, 1);
           if (r === 'win') return won(1); if (r === 'miss') { s.t = 0; s.msg = 'Phone missed. Your turn'; } save(); turn();
         }, 850);
       }
-      function won(i) { const w = tally(); w[i]++; api.setPref('wins.' + s.mode, w); s.phase = 'done'; s.msg = i === 0 && !two() ? 'You sank the whole fleet' : who(i) + ' sank the whole fleet'; s.win = i; save(); turn(); timer = setTimeout(ended, 700); }
+      function won(i) { const w = tally(); w[i]++; api.setPref('wins.' + s.mode, w); s.phase = 'done'; s.msg = i === 0 && !two() ? 'You sank the whole fleet' : who(i) + ' sank the whole fleet'; s.win = i; save(); turn(); timer = setTimeout(() => { Sound.play(two() || i === 0 ? 'win' : 'lose'); ended(); }, 700); }
       function ended() { dialog({ title: two() ? who(s.win) + ' wins!' : s.win ? 'Phone wins' : 'You win!', text: s.msg + '.', buttons: [{ label: 'Rematch', go: 1, run: () => begin(s) }, { label: 'Change settings', run: setup }, { label: 'Look at the board' }] }); }
       s = api.load();
       if (!s) setup(); else if (s.phase === 'done') { turn(); ended(); } else if (two()) pass(); else s.phase === 'place' ? place() : turn();

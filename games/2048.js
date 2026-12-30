@@ -57,13 +57,14 @@
         [...next, ...gone].forEach(t => els.has(t.id) && place(els.get(t.id), t));
         s.tiles = next; s.prev = before; const extra = add();
         if (stuck()) s.over = 1;
+        born.length ? Sound.play('merge', Math.log2(Math.max(...born.map(t => t.v)))) : Sound.play('slide');
         info(); store();
         const f = () => { gone.forEach(t => { els.get(t.id)?.remove(); els.delete(t.id); }); born.forEach(t => draw(t, 'new')); draw(extra, 'new'); };
         settle = { f, t: setTimeout(() => { settle = null; f(); after(); }, Motion ? 110 : 0) };
       }
       function after() {
-        if (!s.won && s.tiles.some(t => t.v >= 2048)) { s.won = 1; store(); dialog({ title: 'You made 2048!', buttons: [{ label: 'Keep going', go: 1 }, { label: 'New game', run: fresh }] }); }
-        else if (s.over) over();
+        if (!s.won && s.tiles.some(t => t.v >= 2048)) { s.won = 1; store(); Sound.play('win'); dialog({ title: 'You made 2048!', buttons: [{ label: 'Keep going', go: 1 }, { label: 'New game', run: fresh }] }); }
+        else if (s.over) { Sound.play('lose'); over(); }
       }
       const over = () => dialog({ title: 'No moves left', text: 'You scored ' + s.score + '.', buttons: [{ label: 'New game', go: 1, run: fresh }, { label: 'Undo last move', run: () => undo.click() }] });
       s = api.load();

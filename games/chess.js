@@ -135,6 +135,7 @@
     id: 'chess', name: 'Chess', color: '#7a4a2b', flips: 1, sides: ['White', 'Black'], colors: ['#fff', '#23262d'], blurb: 'Full rules',
     icon: `<svg viewBox="0 0 120 78"><g transform="translate(-6 -2) scale(2)" fill="#fff" stroke="#23262d" stroke-width="1.500" stroke-linejoin="round">${ART[2].replace('class="e"', 'fill="#23262d" stroke="none"')}${BASE}</g><g transform="translate(50 -2) scale(2)" fill="#23262d" stroke="#fff" stroke-width="1.500" stroke-linejoin="round">${ART[4]}${BASE}</g></svg>`,
     help: ['Tap a piece to see where it can go, then tap a marked square. Trap the other king to win.', 'Castling (move the king two squares), en passant and pawn promotion all work. Repeating a position three times is a draw.', 'If you sit across from each other, use Flip board.'],
+    sound: (n, s) => { const k = x => x.b.filter(Boolean).length; Sound.play(inCheck(n, n.t) ? 'check' : k(n) < k(s) ? 'capture' : 'place'); },
     init: () => fromFEN(START), pick, play: Chess.play,
     note: (s, name) => inCheck(s, s.t) ? 'Check! ' + (name(s.t) === 'You' ? 'Your turn' : name(s.t) + "'s turn") : '',
     result(s, hist) {

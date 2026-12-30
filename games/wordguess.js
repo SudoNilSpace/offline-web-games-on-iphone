@@ -35,13 +35,14 @@
       const keys = (fn, state, extra) => h('div', { class: 'kb' }, ROWS.map((r, i) => h('div', {}, i === 2 && extra?.[0], [...r].map(c => h('button', { class: state?.(c) || '', 'data-k': c, disabled: !!state?.(c), onclick: () => fn(c) }, c)), i === 2 && extra?.[1])));
       function type() {
         root.replaceChildren(h('div', { class: 'typing' }, h('p', { class: 'note' }, 'Everyone else, look away!'), h('div', { class: 'secret', 'aria-live': 'polite' }, typed.replace(/ /g, '\u00a0') || 'Type a word or phrase'),
-          keys(c => { if (typed.length < 24) typed += c; type(); }, null, [h('button', { class: 'wide', onclick() { if (typed && !typed.endsWith(' ') && typed.length < 23) typed += ' '; type(); } }, 'Space'), h('button', { class: 'wide', onclick() { typed = typed.slice(0, -1); type(); } }, 'Delete')]),
+          keys(c => { if (typed.length < 24) typed += c; Sound.play('tap'); type(); }, null, [h('button', { class: 'wide', onclick() { if (typed && !typed.endsWith(' ') && typed.length < 23) typed += ' '; type(); } }, 'Space'), h('button', { class: 'wide', onclick() { typed = typed.slice(0, -1); type(); } }, 'Delete')]),
           h('div', { class: 'row' }, h('button', { class: 'btn', onclick: setup }, 'Back'), h('button', { class: 'btn go', disabled: typed.trim().length < 2, onclick: () => begin(typed.trim(), '', null) }, 'Hide it and start'))));
       }
       const wrong = () => [...s.got].filter(c => !s.w.includes(c)).length;
       function guess(c) {
         if (s.over || s.got.includes(c)) return; s.got += c;
         if ([...s.w].every(x => x === ' ' || s.got.includes(x))) s.over = 1; else if (wrong() >= MAX) s.over = 2;
+        Sound.play(s.over ? s.over === 1 ? 'win' : 'lose' : s.w.includes(c) ? 'good' : 'bad');
         if (s.over && s.topic) { const r = api.pref('score', { won: 0, run: 0 }); s.over === 1 ? (r.won++, r.run++) : r.run = 0; api.setPref('score', r); }
         save(); draw(); if (s.over) setTimeout(() => root.isConnected && s?.over && ended(), 500);
       }

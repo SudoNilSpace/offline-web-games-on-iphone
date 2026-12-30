@@ -35,7 +35,7 @@
         const todo = [i];
         while (todo.length) { const j = todo.pop(); if (s.open[j] || s.flag[j]) continue; s.open[j] = 1; if (s.mine[j]) { s.over = 1; s.hit = j; return; } if (!count(j)) todo.push(...near(j)); }
       }
-      function flag(i) { if (s.over || s.open[i]) return; s.flag[i] ^= 1; draw(); store(); }
+      function flag(i) { if (s.over || s.open[i]) return; s.flag[i] ^= 1; Sound.play('pick'); draw(); store(); }
       function tap(i) {
         if (s.over) return;
         if (s.open[i]) { if (count(i) && near(i).filter(j => s.flag[j]).length === count(i)) near(i).forEach(j => s.over || reveal(j)); }
@@ -50,6 +50,7 @@
           const b = api.pref('best', {}); if (!b[s.lv] || s.t < b[s.lv]) { b[s.lv] = s.t; api.setPref('best', b); }
         }
         draw(); store();
+        s.over ? Sound.play(s.over === 2 ? 'win' : 'boom') : Sound.play('place');
         if (s.over) end();
       }
       function end() { const lv = s; setTimeout(() => { if (s !== lv || !board.isConnected) return; dialog({ title: s.over === 2 ? 'All clear!' : 'Boom!', text: s.over === 2 ? 'Finished in ' + clock(s.t) + '.' : 'That was a mine.', buttons: [{ label: 'New game', go: 1, run: () => fresh(s.lv) }, { label: 'Look at the board' }] }); }, 500); }

@@ -32,7 +32,7 @@
   const CROWN = '<svg viewBox="0 0 24 24"><path fill="#ffd21f" d="M3 19 1.500 6l6 5L12 3l4.500 8 6-5L21 19z"/></svg>';
   let path = [], pf = null;
   duelGame({
-    id: 'checkers', name: 'Checkers', color: '#23262d', flips: 1, sides: ['Black', 'Red'], colors: ['#23262d', '#e0342b'], blurb: 'Jump and get kinged', init, play, pick: (s, lv) => think(G, s, LEVELS[lv]),
+    id: 'checkers', name: 'Checkers', color: '#23262d', flips: 1, sides: ['Black', 'Red'], colors: ['#23262d', '#e0342b'], blurb: 'Jump and get kinged', sound: (n, s) => { const k = x => x.b.filter(Boolean).length; Sound.play(k(n) < k(s) ? 'capture' : 'place'); }, init, play, pick: (s, lv) => think(G, s, LEVELS[lv]),
     icon: '<svg viewBox="0 0 120 78"><ellipse cx="44" cy="55" rx="30" ry="15" fill="#a81f18"/><ellipse cx="44" cy="46" rx="30" ry="15" fill="#e0342b"/><ellipse cx="44" cy="46" rx="19" ry="9" fill="none" stroke="#fff" stroke-width="2.500"/><ellipse cx="80" cy="36" rx="30" ry="15" fill="#6b7080"/><ellipse cx="80" cy="27" rx="30" ry="15" fill="#fff"/><path d="M69 32l-3-10 7 4 7-7 7 7 7-4-3 10z" fill="#ffd21f" stroke="#23262d" stroke-width="1.500"/></svg>',
     help: ['Pieces move diagonally forward. Jump over a rival piece to take it.', 'If you can jump, you must, and you keep jumping while you can. Squares that can move are outlined.', 'Reach the far side to become a king, which can also move backward.'],
     note: s => moves(s)[0]?.length > 2 || Math.abs((moves(s)[0]?.[0] ?? 0) - (moves(s)[0]?.[1] ?? 0)) > 9 ? 'You must jump' : '',

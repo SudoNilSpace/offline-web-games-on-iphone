@@ -25,10 +25,10 @@
         if (g.q.length) g.d = g.q.shift();
         const [dx, dy] = D[g.d], nx = g.b[0][0] + dx, ny = g.b[0][1] + dy, eat = g.f && nx === g.f[0] && ny === g.f[1];
         if (nx < 0 || ny < 0 || nx >= C || ny >= R || g.b.slice(0, eat ? undefined : -1).some(p => p[0] === nx && p[1] === ny)) return over();
-        g.b.unshift([nx, ny]); if (eat) { g.n++; g.f = food(); if (!g.f) return over(); } else g.b.pop(); draw();
+        g.b.unshift([nx, ny]); if (eat) { g.n++; Sound.play('eat'); g.f = food(); if (!g.f) return over(); } else g.b.pop(); draw();
       }
       function over() {
-        stop(); state = 'over'; const b = api.pref('best', {}), rec = g.n > (b[sp] || 0); if (rec) { b[sp] = g.n; api.setPref('best', b); } draw();
+        stop(); state = 'over'; Sound.play('lose'); const b = api.pref('best', {}), rec = g.n > (b[sp] || 0); if (rec) { b[sp] = g.n; api.setPref('best', b); } draw();
         dialog({ title: rec ? 'New best!' : 'Game over', text: 'You ate ' + g.n + '.', buttons: [{ label: 'Play again', go: 1, run: fresh }] });
       }
       function steer(d) {

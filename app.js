@@ -70,7 +70,7 @@ function openGame(g) {
   const root = h('main', { class: 'game' });
   app.replaceChildren(h('header', { class: 'top' },
     h('button', { class: 'ic', 'aria-label': 'All games', onclick: home, html: '<svg width="24" height="24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4 7 12l8 8"/></svg>' }),
-    h('h1', {}, g.name),
+    h('span', { class: 'ic' }), h('h1', {}, g.name), Sound.button(),
     h('button', { class: 'ic', 'aria-label': 'How to play', onclick: () => rules(g) }, '?')), root);
   scrollTo(0, 0);
   leave = g.mount(root, {
@@ -95,7 +95,7 @@ function home() {
   const sign = g => h('button', { class: 'sign' + (g.light ? ' lt' : ''), style: '--c:' + g.color, onclick: () => openGame(g) },
     h('div', { html: g.icon }), g.name, h('small', {}, g.tag ? g.tag() : ''));
   document.getElementById('app').replaceChildren(
-    h('header', { class: 'hero', html: HERO }, h('h1', {}, 'Road Trip', h('br'), 'Games')),
+    h('header', { class: 'hero', html: HERO }, h('h1', {}, 'Road Trip', h('br'), 'Games'), Sound.button()),
     h('main', { class: 'lane' }, h('div', { class: 'status', id: 'status', role: 'status' }),
       h('h2', {}, 'Two players, or vs the phone'), h('div', { class: 'signs' }, Games.filter(g => g.duel).map(sign)),
       h('h2', {}, 'Play solo'), h('div', { class: 'signs' }, Games.filter(g => !g.duel).map(sign))));
