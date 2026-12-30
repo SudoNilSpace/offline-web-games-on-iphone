@@ -181,3 +181,30 @@ background:repeating-linear-gradient(var(--yellow) 0 34px,transparent 34px 62px)
 .snd{display:grid;gap:14px;text-align:left}.snd h3{font-size:16px;font-weight:800;margin:0 0 6px}.snd p{margin:0;font-size:14px;line-height:1.35}
 .nprow{display:flex;gap:10px;align-items:center}.np{flex:1;line-height:1.25}.np b,.np span{display:block}.np b{font-weight:800}.np span{font-size:14px;color:#5a6070}.nprow .btn{flex:none}
 .snd .credit{font-size:13px;color:#5a6070;-webkit-user-select:text;user-select:text}
+
+/* dungeon */
+@media(max-width:359px){.top h1{font-size:17px}}
+.sign.wide{grid-column:1/-1;width:100%;padding:0 0 12px;overflow:hidden}.sign.wide svg{height:auto;margin:0}.sign.wide{font-size:21px}.sign.wide .nm,.sign.wide small{padding:0 14px}.signs.one::before{display:none}
+.sign.wide .nm{display:block;margin-top:10px}
+.dgcover{border-radius:20px;overflow:hidden;box-shadow:0 0 0 3px #fff}.dgcover svg{width:100%;height:auto}
+.dgheroes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.dghero{position:relative;background:var(--road2);border-radius:16px;padding:8px 4px;border:3px solid transparent;font-size:15px}.dghero.on{border-color:var(--yellow)}.dghero.shut .dgi{opacity:.35}
+.dgi svg{width:100%;height:auto}.dghero .dgi{width:58px;margin:auto}.dglock{position:absolute;right:6px;top:6px;width:24px}.dglock svg{width:100%;height:auto}
+.dgabout{background:var(--road2);border-radius:16px;padding:12px 14px;margin-top:10px;font-size:15px;line-height:1.35;display:grid;gap:6px;min-height:104px}
+.dghud{display:flex;gap:12px;align-items:center;width:min(100%,540px);font-size:14px;line-height:1.15;color:var(--dim)}.dghud b,.dghud span{display:block}.dghud b{color:#fff;font-weight:800;font-size:16px}
+.dgbars{flex:1;display:grid;gap:4px}.dgbar{position:relative;background:var(--road2);border-radius:9px;overflow:hidden;height:24px}.dgbar i{position:absolute;inset:0 auto 0 0;background:#d9372c;transition:width .15s}.dgbar.ill i{background:#3f9a52}
+.dgbar span{position:relative;text-align:center;color:#fff;font-weight:800;line-height:24px;font-size:15px}.dgbar.low{box-shadow:0 0 0 2px #ff7466}.dgbar.xp{height:7px;border-radius:4px}.dgbar.xp i{background:#8fd9f5}
+.dggold{display:flex;align-items:center;gap:3px;font-weight:800;color:#fff;font-size:16px}.dggold .dgi{width:26px}
+.game:has(.dgview){gap:8px;padding-left:8px;padding-right:8px}
+.dgwrap{position:relative}.dgview{display:block;border-radius:14px;touch-action:none}
+.dgmsg{position:absolute;left:8px;right:8px;bottom:8px;text-align:center;font-weight:700;font-size:15px;line-height:1.25;color:#fff;background:rgba(13,15,20,.72);border-radius:10px;padding:5px 10px;pointer-events:none}.dgmsg:empty{display:none}
+.dgkeys{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;width:min(100%,540px)}
+.dgkey{position:relative;background:var(--road3);border-radius:14px;height:70px;font-weight:700;font-size:13px;line-height:1.1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0 4px}
+.dgkey .dgi{width:34px}.dgkey small{position:absolute;right:5px;top:4px;min-width:22px;height:22px;border-radius:11px;background:#14161b;color:#fff;font-weight:800;font-size:14px;line-height:22px;padding:0 5px}.dgkey small:empty{display:none}
+.dgkey.sk{background:#5b3fb5}.dgkey.wait .dgi{opacity:.4}.dgkey:active{filter:brightness(1.25)}
+.dgex{width:min(100%,540px);flex:none;min-height:52px;font-size:18px}
+.dgshop{display:grid;gap:8px;text-align:left}.dgshop p{margin:0;font-size:15px}.dgshop h3{margin:4px 0 0;font-size:16px;font-weight:800}
+.dgbuy{display:flex;align-items:center;gap:10px;text-align:left;background:#e4e6ec;border-radius:14px;padding:9px 12px;color:#23262d;line-height:1.25}.dgbuy:disabled{opacity:.5}.dgbuy span{flex:1}.dgbuy b,.dgbuy small{display:block}.dgbuy b{font-weight:800}.dgbuy small{font-size:14px}.dgbuy em{font-style:normal;font-weight:800;white-space:nowrap}.pips{letter-spacing:3px;color:#7a4fd0}
+.dgitem{display:flex;gap:10px;align-items:center;text-align:left;background:#eef0f4;border-radius:14px;padding:8px 10px;margin-top:8px;line-height:1.25}.dgitem .dgi{width:44px;flex:none}.dgitem small,.dgitem b,.dgitem span{display:block}.dgitem small{font-size:13px;color:#5a6070}.dgitem b{font-weight:800}.dgitem span{font-size:14px}
+.dgopt b,.dgopt small{display:block;white-space:normal}.dgopt small{font-weight:600;font-size:14px;padding-bottom:3px}.dgopt{display:block;padding:6px 0;line-height:1.25}
+.dgbig svg{width:110px;height:auto;margin:4px auto 10px}

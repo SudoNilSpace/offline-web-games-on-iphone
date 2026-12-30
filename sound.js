@@ -62,6 +62,14 @@ const Sound = (() => {
     boom: () => { puff(700, .5, { v: .8, to: 90, type: 'lowpass' }); tone(120, .4, { v: .6, to: 45 }); },
     win: () => { run([523, 659, 784, 1047], .11, .32, { v: .3, type: 'triangle' }); run([523, 659, 784], 0, .7, { v: .14, type: 'triangle' }); tone(1047, .7, { v: .2, at: .44, type: 'triangle' }); },
     lose: () => run([392, 349, 311, 262], .15, .3, { v: .26, type: 'triangle' }),
+    hit: () => { puff(1300, .06, { v: .45, to: 500 }); tone(210, .09, { v: .45, to: 110, type: 'triangle' }); },
+    ouch: () => { tone(260, .16, { v: .45, to: 130, type: 'sawtooth' }); puff(500, .1, { v: .4, type: 'lowpass' }); },
+    pop: () => { tone(480, .12, { v: .3, to: 170, type: 'triangle' }); puff(1800, .08, { v: .2, at: .03 }); },
+    shoot: () => puff(1500, .12, { v: .32, to: 3600, q: 2 }),
+    swish: () => puff(900, .22, { v: .4, to: 2600, q: 2 }),
+    zap: () => { run([880, 1175, 1568], .04, .16, { v: .18 }); puff(4200, .2, { v: .1 }); },
+    coin: () => run([988, 1319], .06, .16, { v: .2, type: 'triangle' }),
+    steps: () => { for (let i = 0; i < 4; i++) { tone(150 - i * 14, .09, { v: .4, to: 80, at: i * .13, type: 'triangle' }); puff(600, .05, { v: .22, at: i * .13 }); } },
     even: () => run([440, 440], .16, .24, { v: .24, type: 'triangle' }),
   };
   let base = 0;

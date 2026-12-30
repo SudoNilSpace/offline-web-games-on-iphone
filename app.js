@@ -78,7 +78,7 @@ function openGame(g) {
     pref: (k, d) => Store.get(g.id + '.' + k, d), setPref: (k, v) => Store.set(g.id + '.' + k, v),
   }) || null;
   // Two-player games have a How to play button on their start screen instead.
-  if (!g.duel && !Store.get(g.id + '.seen')) { Store.set(g.id + '.seen', 1); if (!document.querySelector('.veil')) rules(g, 'Play'); }
+  if (!g.duel && !g.big && !Store.get(g.id + '.seen')) { Store.set(g.id + '.seen', 1); if (!document.querySelector('.veil')) rules(g, 'Play'); }
 }
 
 const HERO = `<svg viewBox="0 0 640 250" aria-hidden="true">
@@ -92,13 +92,14 @@ const HERO = `<svg viewBox="0 0 640 250" aria-hidden="true">
 function home() {
   if (leave) { leave(); leave = null; }
   document.querySelectorAll('.toast,.piece.fly').forEach(e => e.remove());
-  const sign = g => h('button', { class: 'sign' + (g.light ? ' lt' : ''), style: '--c:' + g.color, onclick: () => openGame(g) },
-    h('div', { html: g.icon }), g.name, h('small', {}, g.tag ? g.tag() : ''));
+  const sign = g => h('button', { class: 'sign' + (g.light ? ' lt' : '') + (g.big ? ' wide' : ''), style: '--c:' + g.color, onclick: () => openGame(g) },
+    h('div', { html: g.icon }), g.big ? h('span', { class: 'nm' }, g.name) : g.name, h('small', {}, g.tag ? g.tag() : ''));
   document.getElementById('app').replaceChildren(
     h('header', { class: 'hero', html: HERO }, h('h1', {}, 'Road Trip', h('br'), 'Games'), Sound.button()),
     h('main', { class: 'lane' }, h('div', { class: 'status', id: 'status', role: 'status' }),
+      h('h2', {}, 'Big adventure'), h('div', { class: 'signs one' }, Games.filter(g => g.big).map(sign)),
       h('h2', {}, 'Two players, or vs the phone'), h('div', { class: 'signs' }, Games.filter(g => g.duel).map(sign)),
-      h('h2', {}, 'Play solo'), h('div', { class: 'signs' }, Games.filter(g => !g.duel).map(sign))));
+      h('h2', {}, 'Play solo'), h('div', { class: 'signs' }, Games.filter(g => !g.duel && !g.big).map(sign))));
   scrollTo(0, 0);
   showStatus();
 }
