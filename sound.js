@@ -46,6 +46,7 @@ const Sound = (() => {
     capture: () => { tone(300, .08, { v: .45, to: 120, type: 'triangle' }); puff(1100, .06, { v: .5 }); tone(170, .13, { v: .5, to: 90, type: 'triangle', at: .07 }); },
     check: () => { LIST.place(); run([660, 880], .1, .2, { v: .22, type: 'triangle' }); },
     flip: () => { puff(1500, .05, { v: .25 }); puff(2300, .05, { v: .25, at: .06 }); },
+    pad: n => tone([262, 294, 330, 392, 440, 523, 587, 659, 784][n] || 262, .42, { v: .34, type: 'triangle' }),
     slide: () => puff(700, .09, { v: .16, to: 1300 }),
     merge: n => tone(220 * 2 ** ((n || 1) / 6), .2, { v: .34, type: 'triangle' }),
     good: () => run([660, 880], .07, .18, { v: .26, type: 'triangle' }),
